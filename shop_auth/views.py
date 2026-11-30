@@ -2,10 +2,12 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
-from django.contrib.auth.views import PasswordChangeView
+from django.contrib.auth.tokens import default_token_generator
+from django.contrib.auth.views import PasswordChangeView, PasswordResetConfirmView
 from django.shortcuts import redirect, render
 from django.urls import reverse, reverse_lazy
-from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.encoding import force_bytes
+from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_encode
 
 
 def _auth_redirect_target(request):
@@ -87,3 +89,39 @@ class AccountPasswordChangeView(LoginRequiredMixin, PasswordChangeView):
     template_name = 'shop_auth/password_change.html'
     success_url = reverse_lazy('shop_auth:password_change_done')
     login_url = reverse_lazy('shop_auth:login')
+
+
+def password_reset_request(request):
+    """Parolini unutgan foydalanuvchi username va emailini tasdiqlab yangilaydi."""
+    if request.user.is_authenticated:
+        return redirect('shop_auth:password_change')
+
+    if request.method == 'POST':
+        username = (request.POST.get('username') or '').strip()
+        email = (request.POST.get('email') or '').strip()
+        user = None
+        if username and email:
+            user = User.objects.filter(
+                username__iexact=username,
+                email__iexact=email,
+                is_active=True,
+            ).first()
+
+        if user is None:
+            messages.error(
+                request,
+                "Username va email mos kelmadi. Ma'lumotlarni tekshirib qayta urinib ko'ring.",
+            )
+        else:
+            return redirect(
+                'shop_auth:password_reset_confirm',
+                uidb64=urlsafe_base64_encode(force_bytes(user.pk)),
+                token=default_token_generator.make_token(user),
+            )
+
+    return render(request, 'shop_auth/password_reset.html')
+
+
+class AccountPasswordResetConfirmView(PasswordResetConfirmView):
+    template_name = 'shop_auth/password_reset_confirm.html'
+    success_url = reverse_lazy('shop_auth:password_reset_complete')

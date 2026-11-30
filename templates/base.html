@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token }}" />
     <title>{% block title %}Onlayn Bozor{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=13" />
-    <link rel="stylesheet" href="{% static 'css/theme.css' %}?v=3" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=15" />
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}?v=4" />
     <script src="{% static 'js/theme.js' %}"></script>
     {% block extra_css %}{% endblock %}
 </head>
@@ -91,8 +91,9 @@ var CART_URLS = {
 };
 </script>
 <script src="{% static 'js/cart.js' %}?v=6"></script>
-<script src="{% static 'js/site.js' %}?v=4"></script>
+<script src="{% static 'js/site.js' %}?v=5"></script>
 <script src="{% static 'js/product-detail.js' %}?v=1"></script>
+<script src="{% static 'js/checkout.js' %}?v=2"></script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -478,6 +478,53 @@ img {
     background: white;
 }
 
+.password-input {
+    position: relative;
+}
+
+.password-input input {
+    padding-right: 52px;
+}
+
+.password-visibility-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gray);
+    cursor: pointer !important;
+    transform: translateY(-50%);
+}
+
+.password-visibility-toggle:hover {
+    color: var(--primary);
+}
+
+.password-visibility-toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.password-eye-slash {
+    display: none;
+}
+
+.password-visibility-toggle[aria-pressed="true"] .password-eye-slash {
+    display: block;
+}
+
 .form-options {
     margin-top: -4px;
 }
@@ -519,8 +566,10 @@ img {
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 54px;
-    padding: 10px 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border-radius: 10px;
     text-align: center;
 }
 
@@ -537,6 +586,10 @@ img {
 .auth-footer a {
     color: var(--primary);
     font-weight: 700;
+}
+
+.auth-footer a + a {
+    margin-left: 14px;
 }
 
 @media (max-width: 768px) {

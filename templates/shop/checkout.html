@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static shop_extras %}
+{% load shop_extras %}
 
 {% block title %}Buyurtmani rasmiylashtirish — Onlayn Bozor{% endblock %}
 
@@ -34,6 +34,7 @@
                     <div class="card-management"
                          id="card-management"
                          data-add-card-url="{% url 'shop:add_saved_payment_card' %}"
+                         data-has-saved-cards="{% if saved_cards %}true{% else %}false{% endif %}"
                          hidden>
                         <div class="saved-card-list" id="saved-card-list" aria-live="polite">
                             {% for card in saved_cards %}
@@ -45,7 +46,7 @@
                         </div>
                         <button class="btn btn-ghost btn-small"
                                 id="add-card-toggle"
-                                type="button">Karta qo‘shish</button>
+                                type="button">{% if saved_cards %}Boshqa karta qo‘shish{% else %}Karta qo‘shish{% endif %}</button>
                         <div class="card-entry" id="card-entry" hidden>
                             <label for="card-number">Karta raqami</label>
                             <input id="card-number"
@@ -96,8 +97,4 @@
         </div>
     </div>
 </section>
-{% endblock %}
-
-{% block extra_js %}
-<script src="{% static 'js/checkout.js' %}?v=1"></script>
 {% endblock %}

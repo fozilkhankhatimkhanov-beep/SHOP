@@ -56,22 +56,50 @@
 
                     <div class="field-group">
                         <label for="id_password">Parol</label>
-                        <input type="password"
-                               id="id_password"
-                               name="password"
-                               required
-                               autocomplete="new-password"
-                               placeholder="Kamida 8 belgi" />
+                        <div class="password-input">
+                            <input type="password"
+                                   id="id_password"
+                                   name="password"
+                                   required
+                                   autocomplete="new-password"
+                                   placeholder="Kamida 8 belgi" />
+                            <button type="button"
+                                    class="password-visibility-toggle"
+                                    data-password-toggle
+                                    aria-controls="id_password"
+                                    aria-label="Parolni ko‘rsatish"
+                                    aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path class="password-eye-slash" d="m3 3 18 18" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="field-group">
                         <label for="id_password2">Parol (takrorlang)</label>
-                        <input type="password"
-                               id="id_password2"
-                               name="password2"
-                               required
-                               autocomplete="new-password"
-                               placeholder="Parolni takrorlang" />
+                        <div class="password-input">
+                            <input type="password"
+                                   id="id_password2"
+                                   name="password2"
+                                   required
+                                   autocomplete="new-password"
+                                   placeholder="Parolni takrorlang" />
+                            <button type="button"
+                                    class="password-visibility-toggle"
+                                    data-password-toggle
+                                    aria-controls="id_password2"
+                                    aria-label="Parolni ko‘rsatish"
+                                    aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path class="password-eye-slash" d="m3 3 18 18" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="auth-actions">

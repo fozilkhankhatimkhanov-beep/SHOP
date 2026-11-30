@@ -11,10 +11,7 @@ from .pricing import discounted_card_price
 class Cart:
     def __init__(self, request):
         self.session = request.session
-        cart = self.session.get(settings.CART_SESSION_ID)
-        if not cart:
-            cart = self.session[settings.CART_SESSION_ID] = {}
-        self.cart = cart
+        self.cart = self.session.get(settings.CART_SESSION_ID, {})
 
     def add(self, product, quantity=1, override_quantity=False):
         product_id = str(product.id)
@@ -30,6 +27,7 @@ class Cart:
         self.save()
 
     def save(self):
+        self.session[settings.CART_SESSION_ID] = self.cart
         self.session.modified = True
 
     def remove(self, product):
@@ -101,7 +99,7 @@ class Cart:
         return total
 
     def clear(self):
-        self.session[settings.CART_SESSION_ID] = {}
+        self.cart = {}
         self.save()
 
 

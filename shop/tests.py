@@ -155,7 +155,11 @@ class ShopViewTest(TestCase):
         self.assertContains(response, "Onlayn Bozor")
         self.assertRegex(
             response.content.decode(),
-            r"site(?:\.[0-9a-f]{12})?\.js\?v=4",
+            r"site(?:\.[0-9a-f]{12})?\.js\?v=5",
+        )
+        self.assertRegex(
+            response.content.decode(),
+            r"checkout(?:\.[0-9a-f]{12})?\.js\?v=2",
         )
         self.assertRegex(
             response.content.decode(),
@@ -545,10 +549,49 @@ class ShopViewTest(TestCase):
         self.assertContains(response, "Karta qo‘shish")
         self.assertRegex(
             response.content.decode(),
-            r"checkout(?:\.[0-9a-f]{12})?\.js\?v=1",
+            r"checkout(?:\.[0-9a-f]{12})?\.js\?v=2",
         )
+        self.assertContains(response, 'data-has-saved-cards="false"')
         self.assertContains(response, "25 000 so&#x27;m")
         self.assertContains(response, "23 750 so&#x27;m")
+
+    def test_checkout_shows_only_cards_saved_by_current_user(self):
+        category = Category.objects.create(name="Kitoblar", slug="kitoblar")
+        product = Product.objects.create(
+            category=category,
+            name="Python Darslik",
+            slug="python-darslik",
+            price=Decimal("25000.00"),
+            stock=3,
+        )
+        self.client.post(reverse("shop:cart_add", args=[product.id]), {"quantity": 1})
+        another_user = User.objects.create_user(
+            username="another-card-user",
+            password="StrongPass123",
+        )
+        SavedPaymentCard.objects.create(
+            user=another_user,
+            brand=SavedPaymentCard.Brand.HUMO,
+            last_four="9999",
+        )
+
+        response = self.client.get(reverse("shop:checkout"))
+
+        self.assertContains(response, 'data-has-saved-cards="false"')
+        self.assertContains(response, "Karta qo‘shish")
+        self.assertNotContains(response, "•••• 9999")
+
+        SavedPaymentCard.objects.create(
+            user=self.user,
+            brand=SavedPaymentCard.Brand.UZCARD,
+            last_four="1234",
+        )
+        response = self.client.get(reverse("shop:checkout"))
+
+        self.assertContains(response, 'data-has-saved-cards="true"')
+        self.assertContains(response, "Boshqa karta qo‘shish")
+        self.assertContains(response, "•••• 1234")
+        self.assertNotContains(response, "•••• 9999")
 
     def test_card_checkout_requires_a_saved_card(self):
         category = Category.objects.create(name="Kitoblar", slug="kitoblar")
@@ -560,6 +603,15 @@ class ShopViewTest(TestCase):
             stock=3,
         )
         self.client.post(reverse("shop:cart_add", args=[product.id]), {"quantity": 1})
+        another_user = User.objects.create_user(
+            username="foreign-card-user",
+            password="StrongPass123",
+        )
+        SavedPaymentCard.objects.create(
+            user=another_user,
+            brand=SavedPaymentCard.Brand.UZCARD,
+            last_four="1234",
+        )
 
         response = self.client.post(
             reverse("shop:checkout"),

@@ -14,9 +14,10 @@ is_render = (
     or bool(render_hostname)
     or any(host.endswith('.onrender.com') for host in configured_hosts)
 )
-DEBUG = (
-    True
-)
+DEBUG = os.environ.get(
+    'DEBUG',
+    'False' if is_render else 'True',
+).lower() == 'true'
 ALLOWED_HOSTS = [
     'shop-4-6n0w.onrender.com',
     'localhost',

@@ -78,6 +78,23 @@
     }
 
     document.addEventListener('click', function (event) {
+        var passwordToggle = event.target.closest('[data-password-toggle]');
+        if (passwordToggle) {
+            var passwordInput = document.getElementById(
+                passwordToggle.getAttribute('aria-controls')
+            );
+            if (passwordInput) {
+                var showPassword = passwordInput.type === 'password';
+                passwordInput.type = showPassword ? 'text' : 'password';
+                passwordToggle.setAttribute('aria-pressed', String(showPassword));
+                passwordToggle.setAttribute(
+                    'aria-label',
+                    showPassword ? 'Parolni yashirish' : 'Parolni ko‘rsatish'
+                );
+            }
+            return;
+        }
+
         if (event.defaultPrevented || event.button !== 0 ||
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
